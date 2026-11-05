@@ -103,8 +103,8 @@ params:
   # blog section configuration
   blog:
     list:
-      sortBy: date
-      sortOrder: desc
+      sortBy: weight
+      sortOrder: asc
       pagerSize: 10
       displayTags: true
     article:
