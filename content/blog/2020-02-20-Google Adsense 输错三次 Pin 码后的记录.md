@@ -17,7 +17,7 @@ slug: google-adsense-pin-failures
 
 昨天晚上，我忽然发现在 Google Adsense 的面板上显示按钮，我可以再次申请 pin 码。我抱着死马当活马医的心态，重新申请了 pin 码。
 
-今天，我发现 [我的网站](https://nickyam.com/) 重新挂出了谷歌广告，而在 Google Adsense 的面板上，红色的警示信息暂停广告暂停也消失了。
+今天，我发现 [我的网站](/) 重新挂出了谷歌广告，而在 Google Adsense 的面板上，红色的警示信息暂停广告暂停也消失了。
 
 从今天开始，我又要开始等待 Google Adsense 的平邮了。但一切回归到正轨上，还是值得高兴的。
 

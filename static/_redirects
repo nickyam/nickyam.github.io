@@ -1,0 +1,19 @@
+# NotionNext 旧路径 → i.nickyam.com
+# 背景：www.nickyam.com 原为 NotionNext 站，2026-11 起改由本 Hugo 站使用；
+# 旧站内容迁到 i.nickyam.com，这些前缀是 NotionNext 独有路径（Hugo 用 /blog、/tags、/categories，不冲突）。
+# 冲突无法跳转的：/、/archive、/about 由 Hugo 接管，已在迁移方案中确认放弃。
+# 注意：Cloudflare Pages 的 _redirects 不支持按域名匹配，也不支持保留 query string。
+
+/article/*        https://i.nickyam.com/article/:splat   301
+/tag              https://i.nickyam.com/tag              301
+/tag/*            https://i.nickyam.com/tag/:splat       301
+/category         https://i.nickyam.com/category         301
+/category/*       https://i.nickyam.com/category/:splat  301
+/audio_resources  https://i.nickyam.com/audio_resources  301
+/gaokao2024       https://i.nickyam.com/gaokao2024       301
+/message          https://i.nickyam.com/message          301
+/links            https://i.nickyam.com/links            301
+/toolbox          https://i.nickyam.com/toolbox          301
+/rss/*            https://i.nickyam.com/rss/:splat       301
+/search           https://i.nickyam.com/search           301
+/page/*           https://i.nickyam.com/page/:splat      301
