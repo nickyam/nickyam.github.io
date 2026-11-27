@@ -17,3 +17,13 @@
 /rss/*            https://i.nickyam.com/rss/:splat       301
 /search           https://i.nickyam.com/search           301
 /page/*           https://i.nickyam.com/page/:splat      301
+
+# 更早期 Hexo 站点（nickyam.com/tech/*.html）的遗留地址
+# 来源：i 站多篇旧文的正文里仍指向这些地址，2026-11 实测 404，逐条映射到现站对应文章。
+# 未映射：/tech/chatgpt_next_web.html —— 现站没有对应文章，保持 404。
+/tech/Apple%20ID.html                                              https://i.nickyam.com/article/AppleID_us                                        301
+/tech/%E7%BE%8E%E5%8C%BAApple%20ID%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%B3%A8%E5%86%8C%E6%95%99%E7%A8%8B.html  https://i.nickyam.com/article/AppleID_us                                        301
+/tech/ChatGPT-4_Always_Available_for_Your_Convenience.html         https://i.nickyam.com/article/ChatGPT-4_Always_Available_for_Your_Convenience       301
+/tech/Free-VPNs-on-iOS.html                                        https://i.nickyam.com/article/Free-VPNs-on-iOS                                  301
+/tech/Free-VPNs-on-Mac.html                                        https://i.nickyam.com/article/Free-VPNs-on-Mac                                  301
+/tech/Free-VPN-on-Android.html                                     https://i.nickyam.com/article/Super_Useful_Android_VPN_Free_Fast_Speed           301
