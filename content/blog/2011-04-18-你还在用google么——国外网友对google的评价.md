@@ -13,7 +13,7 @@ slug: still-using-google-foreign-reviews
 
 现在中国人对于 google 的热情一直很高，一方面是因为对自由的渴望，![](/images/remote/img_062bf9e2_2010021015060095.jpg)另一方面它的浏览器 chrome 和操作体统 chrome os 和 android 都令人着迷。笔者注意到，在大学校园里，谷歌的拥趸比比皆是。可以说在精英领域，我们对谷歌的评价在很大程度上比百度不知道强多少，如果不是区区的爱国主义在“作祟”，可能很多人都直接一边倒了，尤其是在谷歌的中文支持越来越好的今天。
 
-近日，我在一个中国人的英文站[《you know》](http://thu100.web-84.com/index.php/2011/04/17/the-comment-for-google/)看到了这样一段文字，是原文作者在寻找 chrome 插件的时候发现的，一段英文的，国外网友对 google 搜索的评价：
+近日，我在一个中国人的英文站《you know》（~~http&#58;//thu100.web-84.com/index.php/2011/04/17/the-comment-for-google/~~）看到了这样一段文字，是原文作者在寻找 chrome 插件的时候发现的，一段英文的，国外网友对 google 搜索的评价：
 
 People still use Google to search the web? Hundreds-thousands of results removed daily by US government & RIAA/MPAA complaints, yet people don’t realize their window to the web is shrinking until one day they search for “News” or something just as ambiguous & see “In response to a complaint we received under the US Digital Millennium Copyright Act, we have removed -ALL- result(s) from this page. If you wish, you may read the DMCA complaint that caused the removal(s) at -CENSORED-.”
 
