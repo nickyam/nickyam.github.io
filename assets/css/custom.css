@@ -3,10 +3,8 @@
    用于 Hugo + Hextra 站点的 hextra-home layout
    ==================================================== */
 
-/* 搜索框缩小一半 */
-.hextra-search-wrapper {
-  width: 8rem !important;
-}
+/* 搜索：Hextra v0.13.0 起内联搜索框改为 dialog + 触发图标，
+   旧的 .hextra-search-wrapper 宽度规则已失效，2026-11-28 移除。 */
 
 /* 深色模式下 logo 反白 */
 .dark img[src*="/avatar.png"] {

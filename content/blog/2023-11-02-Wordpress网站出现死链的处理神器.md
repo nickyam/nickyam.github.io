@@ -30,4 +30,4 @@ slug: wordpress-dead-link-fixer
 
 ![](/images/remote/img_9a84fba8_c5992882cf672e611cffa.png)
 
-具体下载资源请点击 [**这里**](https://0xlib.com/redirection-wordpress-tool.html) 获取。
+插件可在 WordPress 官方插件库获取：[**Redirection**](https://wordpress.org/plugins/redirection/)。

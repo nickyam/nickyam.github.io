@@ -79,6 +79,9 @@ menu:
         type: theme-toggle
 
 params:
+  # 全站描述：首页 <meta name="description"> 的兜底（Hextra 对 .IsHome 取此值）
+  description: "涯木的个人博客：斜杠青年、人间清醒、工具控。记录建站折腾、苹果账号、科学上网与阅读思考。"
+
   # page width: full (100%), wide (90rem), normal (1280px)
   page:
     width: wide
@@ -95,6 +98,9 @@ params:
     type: flexsearch
     flexsearch:
       index: content
+      # v0.13.0 起 search 脚本默认从 jsdelivr CDN 拉 flexsearch bundle，
+      # 本地构建会被 Hugo security.http 拦（fake-IP）。用本地资产保证离线可构建。
+      js: "js/flexsearch.bundle.min.js"
 
   # image zoom
   imageZoom:

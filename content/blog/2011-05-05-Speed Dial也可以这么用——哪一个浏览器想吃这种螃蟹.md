@@ -32,7 +32,7 @@ opera 在又一次创新了 speed dial，把扩展插件引进了 Speed Dial。�
 
 [](void\(0\);)
 
-文章原创，转载请注明辍耕录：[http://rene1989.web-126.com/](<http://rene1989.web-126.com/>)
+文章原创，转载请注明辍耕录：~~http&#58;//rene1989.web-126.com/~~
 
 
 

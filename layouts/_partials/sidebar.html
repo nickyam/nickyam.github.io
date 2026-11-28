@@ -20,17 +20,42 @@
   {{- end -}}
 {{- end -}}
 
-<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] {{ $sidebarClass }}">
-  {{- if (site.Params.search.enable | default true) -}}
-    <!-- Search bar on small screen -->
-    <div class="hx:px-4 hx:pt-4 hx:md:hidden">
-      {{ partial "search.html" (dict "location" "sidebar") }}
-    </div>
-  {{- end -}}
-  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-[var(--hextra-navbar-height)] hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] {{ $sidebarClass }}">
+  {{- /* 本文件整份覆盖主题的原版 sidebar，主题升级必须 re-diff（v0.13.0 起：
+         CSS 变量 --navbar-height 已改名 --hextra-navbar-height；
+         抽屉里的「Search bar on small screen」已删，搜索改为 dialog trigger，
+         由 navbar 统一提供，这里再塞一个会在移动端出现两个搜索入口。 */ -}}
+  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--hextra-navbar-height)-var(--menu-height))]">
     <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
-      <!-- Nav -->
-      {{ template "sidebar-main" (dict "context" site.Home "pageURL" $pageURL "page" $context "toc" true) -}}
+      <!-- Nav：移动端只渲染菜单本身。原模板走 sidebar-main(site.Home) 会把全站
+           460+ 篇文章递归展开进每一页（单页多 ~850KB HTML），2026-11-28 改为平铺菜单。 -->
+      {{- range $m := site.Menus.main -}}
+        {{- $mType := $m.Params.type | default "" -}}
+        {{- $mIsIconOnly := and $m.Params.icon (ne $mType "link") -}}
+        {{- if or (eq $mType "search") (eq $mType "theme-toggle") (eq $mType "language-switch") $mIsIconOnly -}}
+          {{- continue -}}
+        {{- end -}}
+        {{- $mTitle := or (T $m.Identifier) $m.Name -}}
+        {{- if $m.HasChildren -}}
+          <li class="[word-break:break-word] hx:mt-5 hx:mb-2 hx:px-2 hx:py-1.5 hx:text-sm hx:font-semibold hx:text-gray-900 hx:first:mt-0 hx:dark:text-gray-100">
+            <span class="hx:cursor-default">{{ $mTitle }}</span>
+          </li>
+          {{- range $c := $m.Children -}}
+            {{- $cType := $c.Params.type | default "" -}}
+            {{- if or (eq $cType "search") (eq $cType "theme-toggle") (eq $cType "language-switch") -}}{{- continue -}}{{- end -}}
+            {{- $cTitle := or (T $c.Identifier) $c.Name -}}
+            {{- $cLink := $c.URL -}}
+            {{- with $c.PageRef -}}{{- if hasPrefix . "/" -}}{{- $cLink = relLangURL (strings.TrimPrefix "/" .) -}}{{- end -}}{{- end -}}
+            {{- with $c.Page -}}{{- $cLink = .RelPermalink -}}{{- end -}}
+            {{- if $cLink }}<li>{{ template "sidebar-item-link" dict "active" (eq (strings.TrimSuffix "/" $pageURL) (strings.TrimSuffix "/" $cLink)) "open" false "title" $cTitle "link" $cLink }}</li>{{ end -}}
+          {{- end -}}
+          {{- continue -}}
+        {{- end -}}
+        {{- $mLink := $m.URL -}}
+        {{- with $m.PageRef -}}{{- if hasPrefix . "/" -}}{{- $mLink = relLangURL (strings.TrimPrefix "/" .) -}}{{- end -}}{{- end -}}
+        {{- with $m.Page -}}{{- $mLink = .RelPermalink -}}{{- end -}}
+        {{- if $mLink }}<li>{{ template "sidebar-item-link" dict "active" (eq (strings.TrimSuffix "/" $pageURL) (strings.TrimSuffix "/" $mLink)) "open" false "title" $mTitle "link" $mLink }}</li>{{ end -}}
+      {{- end -}}
       {{ template "sidebar-footer" }}
     </ul>
 

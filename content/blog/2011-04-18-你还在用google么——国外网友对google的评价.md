@@ -25,4 +25,4 @@ People still use Google to search the web? Hundreds-thousands of results removed
 
 搜索市场正在变革，谷歌最近的动向也是。你还在使用谷歌么，为什么不是必应（尽管这个名字第一次听到的时候很别扭）？
 
-文章原创，转载请注明辍耕录[http://rene1989.web-126.com/](http://rene1989.web-126.com/)
+文章原创，转载请注明辍耕录~~http&#58;//rene1989.web-126.com/~~

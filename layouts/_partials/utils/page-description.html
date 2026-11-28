@@ -1,0 +1,47 @@
+{{- /* 页面 description 兜底链（2026-11-28 覆盖主题原版）。
+     主题原版只有三级：.Description → 首页站点描述 → .Summary。
+     term / taxonomy / 分页 / 404 这四类页面三者全空，会输出空的
+     <meta name="description" content>（实测 102 页：65 个 tag 页 + 7 个分类页
+     及其分页 + /blog/page/1/ + 404）。空 description 比不输出更糟。
+
+     分页页（/blog/page/2/ 等）刻意不单独生成文案：Hugo 的分页页共用栏目的 Page
+     对象，.RelPermalink 就是 /blog/，canonical 也指向 /blog/，搜索端已归并成一条 URL，
+     再按页码造 46 条文案属于无用功。调用 .Paginator 更是禁区 —— blog/list.html 用
+     .Paginate $pages $pagerSize，head 早于正文渲染，先建默认 paginator 会让正文报
+     "already built with different arguments"。 */ -}}
+{{- $desc := "" -}}
+{{- with .Description -}}{{- $desc = . -}}{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace -}}
+
+{{- if not $desc -}}
+  {{- if .IsHome -}}
+    {{- with .Site.Params.description -}}{{- $desc = . | plainify | htmlUnescape | strings.TrimSpace -}}{{- end -}}
+  {{- else -}}
+    {{- $summary := "" -}}
+    {{- with .Summary -}}{{- $summary = . | plainify | htmlUnescape | strings.TrimSpace -}}{{- end -}}
+
+    {{- if $summary -}}
+      {{- $desc = $summary -}}
+    {{- else if eq .Kind "term" -}}
+      {{- /* /tags/apple/、/categories/essays/ —— 用标签名 + 篇数 + 起始年份生成唯一文案 */ -}}
+      {{- $kindName := cond (eq .Data.Plural "categories") "分类" "标签" -}}
+      {{- $desc = printf "涯木博客「%s」%s下共 %d 篇文章" .Title $kindName (len .Pages) -}}
+      {{- with .Pages.ByDate -}}
+        {{- if gt (len .) 0 -}}
+          {{- $desc = printf "%s，最早写于 %d 年" $desc (index . 0).Date.Year -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $desc = printf "%s。" $desc -}}
+    {{- else if eq .Kind "taxonomy" -}}
+      {{- /* /tags/、/categories/ 列表页（无 front matter description 时） */ -}}
+      {{- $kindName := cond (eq .Data.Plural "categories") "分类" "标签" -}}
+      {{- $desc = printf "涯木博客的全部%s，共 %d 个。" $kindName (len .Pages) -}}
+    {{- end -}}
+
+    {{- if not $desc -}}
+      {{- with .Site.Params.description -}}{{- $desc = . | plainify | htmlUnescape | strings.TrimSpace -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $desc -}}

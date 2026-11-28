@@ -24,4 +24,4 @@ slug: php-allowed-memory-size-exhausted-fix
 
 笔者就觉得这两种比较靠谱。其他的什么在 wp-setting 或者 wp-config 里修改都已经不靠谱了！ 但是笔者最后解决了问题么，没有！因为 kilu.de 只支持 32M 内存。那么我在这里怎么改还是没有用的。所以在进行上述操作之前请先确认自己的空间服务提供商给你提供的内存是多少！
 
-文章原创，转载请注明辍耕录[http://rene1989.web-126.com/](http://rene1989.web-126.com/)
+文章原创，转载请注明辍耕录~~http&#58;//rene1989.web-126.com/~~

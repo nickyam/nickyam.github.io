@@ -26,6 +26,6 @@ Opera 11.00 的时候，引进了扩展的功能。现在 Opera11.50 带我们�
 
 最后说一声，本站点就是为了推广 opera 而把默认的浏览器设置成 opera，在 ie 下页面整体左移，在 chrome 等浏览器下也有一定的 bug.如果你支持 opera， 就请点击[www.opera.com/browser/next/](http://www.opera.com/browser/next/)。
 
-文章原创，转载请注明辍耕录：[http://rene1989.web-126.com/](<http://rene1989.web-126.com/>)
+文章原创，转载请注明辍耕录：~~http&#58;//rene1989.web-126.com/~~
 
 [](void\(0\);)

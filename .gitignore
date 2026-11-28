@@ -9,3 +9,6 @@ resources/
 # macOS
 .DS_Store
 **/.DS_Store
+
+# 会话进度接力板，不入库（误提交后 history 里清不掉，只能 reset --mixed 重做）
+/log.md
