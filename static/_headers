@@ -1,0 +1,24 @@
+# Cloudflare Pages 响应头
+# 语法：https://developers.cloudflare.com/pages/configuration/headers/
+# 改完必须重新构建部署才生效（本地 hugo 不校验本文件）。
+#
+# HSTS 暂时不带 includeSubDomains / preload：
+#  - preload 要主动提交浏览器列表，撤销周期以月计，不主动加
+#  - 子域要等全部确认只走 HTTPS 后再扩，避免某个子域降级访问直接打不开
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# 构建产物带 64 位内容指纹，文件名一变即换缓存，可放心 immutable
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# static/images 下文件名不带指纹，同名文件可能被替换，
+# 保留 31 天并允许后台刷新，避免换图后长期读到旧图
+/images/*
+  Cache-Control: public, max-age=2678400, stale-while-revalidate=86400
