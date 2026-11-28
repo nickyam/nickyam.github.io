@@ -38,17 +38,17 @@ sitemap:
         <h2 class="vp-feature-title">个人图床</h2>
         <p class="vp-feature-details">无需注册登陆、无容量限制、可上传视频</p>
       </a>
-      <a class="vp-feature" href="https://i.nickyam.com/audio_resources" target="_blank" rel="noreferrer">
+      <a class="vp-feature" href="https://tv.nickyam.com" target="_blank" rel="noreferrer">
         <div class="vp-feature-icon">🎬</div>
         <h2 class="vp-feature-title">影视</h2>
-        <p class="vp-feature-details">你想看的，这里都有</p>
+        <p class="vp-feature-details">聚合公开资源站，免注册、无广告，搜到即看</p>
       </a>
       <a class="vp-feature" href="/tags/tools/">
         <div class="vp-feature-icon">🔎</div>
         <h2 class="vp-feature-title">App资源</h2>
         <p class="vp-feature-details">工具与资源集合</p>
       </a>
-      <a class="vp-feature">
+      <a class="vp-feature" href="/tags/reading/">
         <div class="vp-feature-icon">📖</div>
         <h2 class="vp-feature-title">Book</h2>
         <p class="vp-feature-details">阅读与书单整理</p>
@@ -57,6 +57,16 @@ sitemap:
         <div class="vp-feature-icon">🧩</div>
         <h2 class="vp-feature-title">斜杠青年</h2>
         <p class="vp-feature-details">是个平平无奇但是又很热爱学习的斜杠青年。</p>
+      </a>
+      <a class="vp-feature" href="https://appstore.nickyam.com" target="_blank" rel="noreferrer">
+        <div class="vp-feature-icon">🏷️</div>
+        <h2 class="vp-feature-title">苹果限免</h2>
+        <p class="vp-feature-details">每日比对中美区价格，找出限时免费的优质 App</p>
+      </a>
+      <a class="vp-feature" href="https://who.nickyam.com" target="_blank" rel="noreferrer">
+        <div class="vp-feature-icon">🕵️</div>
+        <h2 class="vp-feature-title">隐私检测</h2>
+        <p class="vp-feature-details">看看网站不经许可就能知道你的哪些信息</p>
       </a>
     </div>
   </section>

@@ -570,8 +570,33 @@ aside [data-toggle-animation="show"] {
     padding: 0 16px;
   }
 
+  /* 9 张卡片单列要滚三屏，手机改成两列、压缩内边距，描述截两行 */
   .vp-features-items {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .vp-feature {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .vp-feature-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+
+  .vp-feature-title {
+    font-size: 15px;
+  }
+
+  .vp-feature-details {
+    font-size: 12px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .vp-hero-name,
