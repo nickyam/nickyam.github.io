@@ -169,6 +169,7 @@ aside [data-toggle-animation="show"] {
   --vp-c-brand-2: #3a5ccc;
   --vp-c-brand-3: #5672cd;
   --vp-c-white: #ffffff;
+  --vp-c-border: #e2e2e3;
 }
 
 .dark {
@@ -180,6 +181,7 @@ aside [data-toggle-animation="show"] {
   --vp-c-brand-1: #a8b1ff;
   --vp-c-brand-2: #5c73e7;
   --vp-c-brand-3: #3e63dd;
+  --vp-c-border: #3a3a3f;
 }
 
 /* 首页整体容器 */
@@ -733,4 +735,384 @@ aside [data-toggle-animation="show"] {
 .hextra-code-block pre code {
   color: #d6deeb !important;
   background: transparent !important;
+}
+
+/* ====================================================
+   苹果账号落地页 /apple/
+   目标是把「这是啥、怎么用、安不安全、去哪里买」讲清楚，
+   结构：Hero → 能下什么 → 三个区服 → 三步操作 → 安全警告 → FAQ → 购买
+   ==================================================== */
+
+.ap {
+  padding: 40px 24px 96px;
+}
+
+.ap-wrap {
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+/* Hero */
+.ap-hero {
+  text-align: center;
+  padding: 16px 0 24px;
+}
+
+.ap-eyebrow {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ap-title {
+  margin: 0 0 20px;
+  font-size: 42px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+
+.ap-title span {
+  color: var(--vp-c-brand-1);
+}
+
+.ap-lead {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.ap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ap-btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.ap-btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.ap-btn-primary {
+  background: var(--vp-c-brand-1);
+  color: #fff !important;
+}
+
+.ap-btn-primary:hover {
+  background: var(--vp-c-brand-2);
+}
+
+.ap-btn-ghost {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1) !important;
+}
+
+.ap-btn-ghost:hover {
+  background: var(--vp-c-bg-soft-down);
+}
+
+.ap-btn-lg {
+  padding: 14px 34px;
+  font-size: 16px;
+}
+
+.ap-fineprint {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.ap-fineprint a {
+  color: var(--vp-c-brand-1);
+}
+
+/* 区块 */
+.ap-section {
+  margin-top: 64px;
+}
+
+.ap-section > h2 {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--vp-c-text-1);
+}
+
+/* 卡片网格 */
+.ap-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.ap-card {
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+}
+
+.ap-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.ap-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.ap-emoji {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ap-region h3 {
+  font-size: 17px;
+}
+
+/* 步骤 */
+.ap-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ap-step;
+  display: grid;
+  gap: 12px;
+}
+
+.ap-steps li {
+  counter-increment: ap-step;
+  position: relative;
+  padding: 18px 22px 18px 62px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+}
+
+.ap-steps li::before {
+  content: counter(ap-step);
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-steps b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  color: var(--vp-c-text-1);
+}
+
+.ap-steps span {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+/* 警告 */
+.ap-warn {
+  padding: 24px 26px;
+  border-radius: 12px;
+  background: rgba(229, 72, 77, 0.08);
+  border: 1px solid rgba(229, 72, 77, 0.4);
+}
+
+.ap-warn h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #e5484d;
+}
+
+.ap-warn ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.ap-warn li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-1);
+}
+
+.ap-warn li:last-child {
+  margin-bottom: 0;
+}
+
+.ap-warn strong {
+  color: #e5484d;
+}
+
+/* FAQ */
+.ap-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ap-faq {
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  padding: 0 20px;
+}
+
+.ap-faq summary {
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 28px;
+}
+
+.ap-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ap-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  transition: transform 0.2s;
+}
+
+.ap-faq[open] summary::after {
+  content: "−";
+}
+
+.ap-faq p {
+  margin: 0;
+  padding: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+/* 底部 CTA */
+.ap-final {
+  margin-top: 72px;
+  padding: 48px 24px;
+  border-radius: 16px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  text-align: center;
+}
+
+.ap-final h2 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.ap-final > p {
+  margin: 0 0 26px;
+  font-size: 15px;
+  color: var(--vp-c-text-2);
+}
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .ap {
+    padding: 24px 16px 72px;
+  }
+
+  .ap-title {
+    font-size: 30px;
+  }
+
+  .ap-lead {
+    font-size: 15px;
+  }
+
+  .ap-grid3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ap-section {
+    margin-top: 48px;
+  }
+
+  .ap-section > h2 {
+    font-size: 21px;
+  }
+
+  .ap-steps li {
+    padding: 16px 18px 16px 56px;
+  }
+
+  .ap-final {
+    margin-top: 56px;
+    padding: 36px 18px;
+  }
+
+  .ap-final h2 {
+    font-size: 21px;
+  }
+}
+
+.ap-figure {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.ap-figure img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-border);
+}
+
+.ap-figure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
 }

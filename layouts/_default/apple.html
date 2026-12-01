@@ -1,0 +1,117 @@
+{{ define "main" }}
+<article class="ap">
+  <div class="ap-wrap">
+
+    <header class="ap-hero">
+      <p class="ap-eyebrow">🍎 苹果账号共享</p>
+      <h1 class="ap-title">美区 <span>Apple ID</span><br>共享账号</h1>
+      <p class="ap-lead">国区 App Store 搜不到的 App，换到美区就能下。<br>共享账号即买即用，不用自己注册、不用海外信用卡。</p>
+      <div class="ap-actions">
+        <a class="ap-btn ap-btn-primary" href="{{ .Params.buy_url }}" target="_blank" rel="noreferrer noopener">立即购买 →</a>
+        <a class="ap-btn ap-btn-ghost" href="#howto">先看看怎么用</a>
+      </div>
+      <p class="ap-fineprint">支付成功后，购买页内直接显示账号密码</p>
+    </header>
+
+    <section class="ap-section">
+      <h2>国区下不到的东西，美区都有</h2>
+      <div class="ap-grid3">
+        <div class="ap-card">
+          <span class="ap-emoji">🚀</span>
+          <h3>工具类</h3>
+          <p>Shadowrocket、Telegram、X（Twitter）这类没在国区上架的应用，只有外区账号才能装。</p>
+        </div>
+        <div class="ap-card">
+          <span class="ap-emoji">🎬</span>
+          <h3>影音流媒体</h3>
+          <p>Netflix、Spotify、YouTube、Disney+ 的外区客户端，以及只在海外区上架的影视 App。</p>
+        </div>
+        <div class="ap-card">
+          <span class="ap-emoji">🎮</span>
+          <h3>游戏与付费 App</h3>
+          <p>外区先上线的新游、国区没有的付费软件，还有一些比国区更便宜的订阅。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ap-section" id="howto">
+      <h2>三步用起来</h2>
+      <ol class="ap-steps">
+        <li>
+          <b>退出自己的账号</b>
+          <span>打开 App Store → 点右上角头像 → 拉到最底 → 退出登录。</span>
+        </li>
+        <li>
+          <b>登录共享账号</b>
+          <span>输入购买页给的账号密码。若提示「此 Apple ID 尚未在 App Store 使用过」，点「好」继续。</span>
+        </li>
+        <li>
+          <b>下载完立刻退出</b>
+          <span>装好想要的 App 后马上退出共享账号，换回自己的 Apple ID，留在登录状态容易被别人挤下线。</span>
+        </li>
+      </ol>
+      {{ $shot := resources.Get "images/info/apple-id-to-appstore.png" }}
+      <figure class="ap-figure">
+        {{ with $shot }}
+          {{ $webp := .Resize "1200x webp q82" }}
+          <img src="{{ $webp.RelPermalink }}" width="{{ $webp.Width }}" height="{{ $webp.Height }}"
+               alt="在 App Store 中退出自己的账号、登录共享账号的步骤示意" loading="lazy" decoding="async" />
+        {{ else }}
+          <img src="/images/info/apple-id-to-appstore.png" alt="在 App Store 中退出自己的账号、登录共享账号的步骤示意" loading="lazy" />
+        {{ end }}
+        <figcaption>在 App Store 里登录，不是设置里的 iCloud</figcaption>
+      </figure>
+    </section>
+
+    <section class="ap-section">
+      <div class="ap-warn">
+        <h2>⚠️ 登录前必读</h2>
+        <ul>
+          <li><strong>只能在 App Store 登录</strong>。绝对不要在「设置 → iCloud」里登录，否则可能锁死设备，且无法自行退出。</li>
+          <li><strong>不要充值、不要绑手机号、不要改密码</strong>。共享账号一旦被改动，这个号就作废了。</li>
+          <li>共享账号<strong>随时可能被其他人挤下线</strong>，下完就退，别长期挂着。</li>
+          <li>违反以上任何一条造成的后果，请自行承担。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ap-section" id="faq">
+      <h2>常见问题</h2>
+      <div class="ap-faq-list">
+        <details class="ap-faq">
+          <summary>买完在哪里拿账号密码？</summary>
+          <p>支付成功后，购买页内会直接显示账号和密码，复制到 App Store 登录即可。</p>
+        </details>
+        <details class="ap-faq">
+          <summary>下载的 App 怎么更新？</summary>
+          <p>更新时如果弹出「输入原账号密码」的提示，重新用共享账号登录 App Store 再更新。嫌麻烦的话，也可以用自己账号重新下载，但部分 App 会要求购买时用的原账号。</p>
+        </details>
+        <details class="ap-faq">
+          <summary>账号提示密码错误或已停用怎么办？</summary>
+          <p>共享账号是多人使用，密码偶尔会被改动。遇到这种情况联系我，我换一个新的账号给你。</p>
+        </details>
+        <details class="ap-faq">
+          <summary>能不能在 iCloud 登录？</summary>
+          <p>不能，绝对不要。iCloud 登录会绑定设备，一旦账号被改动，你的手机可能被锁，并且无法自行退出。只用 App Store 登录。</p>
+        </details>
+        <details class="ap-faq">
+          <summary>能在共享账号里充值买付费 App 吗？</summary>
+          <p>不能。共享账号不要充值、不要绑定任何支付方式，充值会把账号和你绑定，也会影响其他使用者。</p>
+        </details>
+        <details class="ap-faq">
+          <summary>共享账号和独享账号有什么区别？</summary>
+          <p>共享账号是多人共用，价格低，但可能被挤下线；独享账号只给你一个人用，稳定但贵一些。想要独享账号可以邮件联系我，有偿注册。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="ap-final">
+      <h2>换个美区，把 App 装上</h2>
+      <p>美区共享账号，支付后立即可用。</p>
+      <a class="ap-btn ap-btn-primary ap-btn-lg" href="{{ .Params.buy_url }}" target="_blank" rel="noreferrer noopener">立即购买 →</a>
+      <p class="ap-fineprint">想要只属于自己、不与他人共享的账号？<a href="mailto:{{ .Params.email }}">邮件联系我</a>，提供有偿注册。</p>
+    </section>
+
+  </div>
+</article>
+{{ end }}
