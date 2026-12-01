@@ -68,6 +68,11 @@ sitemap:
         <h2 class="vp-feature-title">隐私检测</h2>
         <p class="vp-feature-details">看看网站不经许可就能知道你的哪些信息</p>
       </a>
+      <a class="vp-feature" href="https://wx.nickyam.com" target="_blank" rel="noreferrer">
+        <div class="vp-feature-icon">📥</div>
+        <h2 class="vp-feature-title">视频号下载</h2>
+        <p class="vp-feature-details">粘贴分享链接，解析下载原画质 MP4</p>
+      </a>
     </div>
   </section>
 
